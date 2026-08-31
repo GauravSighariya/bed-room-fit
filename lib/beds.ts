@@ -101,6 +101,72 @@ export function formatClearance(inch: number): string {
   return rem ? `${ft}' ${rem}"` : `${ft}'`;
 }
 
+// ---- SEO title/meta helpers (verdict-driven, so they scale across every combo page) ----
+export function verdictSuffix(tier: FitTier): string {
+  switch (tier) {
+    case "wont-fit":
+      return "No — Too Big";
+    case "very-tight":
+      return "Very Tight – See Why";
+    case "tight":
+      return "Tight Fit + Clearance";
+    case "good":
+      return "Good Fit";
+    case "spacious":
+      return "Yes – Plenty of Space";
+    default:
+      return "Good Fit";
+  }
+}
+
+export function realWorldNote(tier: FitTier): string {
+  switch (tier) {
+    case "wont-fit":
+      return "you'd need a smaller bed or a bigger room";
+    case "very-tight":
+      return "most people size down in a room this size";
+    case "tight":
+      return "nightstands and foot traffic will feel cramped";
+    case "good":
+      return "you'll keep comfortable clearance on every side";
+    case "spacious":
+      return "there's plenty of room left for nightstands, a dresser, or a chair";
+    default:
+      return "you'll keep comfortable clearance on every side";
+  }
+}
+
+export function comboTitle(bed: Bed, w: number, h: number, fit: FitResult): string {
+  return `Will a ${bed.name} Bed Fit in a ${w}x${h} Room? (${verdictSuffix(fit.tier)})`;
+}
+
+export function comboDescription(bed: Bed, w: number, h: number, fit: FitResult): string {
+  const dims = `${bed.w}×${bed.l}"`;
+  if (!fit.fits) {
+    return `A ${bed.name} bed (${dims}) does not fit in a ${w}×${h} room — ${realWorldNote(fit.tier)}. See which bed sizes do fit, and better room sizes for a ${bed.name}.`;
+  }
+  return `A ${bed.name} bed (${dims}) in a ${w}×${h} room leaves about ${formatClearance(fit.minClear)} of clearance — ${realWorldNote(fit.tier)}. Exact layout + alternatives.`;
+}
+
+/** Largest-footprint bed (other than excludeSlug) that fits this room well (good or spacious). */
+export function bestAlternativeBed(w: number, h: number, excludeSlug: string): Bed | null {
+  const candidates = BEDS.filter((b) => b.slug !== excludeSlug)
+    .map((b) => ({ b, fit: computeFit(w, h, b) }))
+    .filter((c) => c.fit.tier === "good" || c.fit.tier === "spacious")
+    .sort((a, b) => b.b.w * b.b.l - a.b.w * a.b.l);
+  return candidates[0]?.b ?? null;
+}
+
+/** Up to `limit` room sizes (other than w×h) where this bed fits well, smallest first. */
+export function betterRoomsFor(bed: Bed, w: number, h: number, limit = 3): [number, number][] {
+  return ROOMS.filter(([rw, rh]) => !(rw === w && rh === h))
+    .map(([rw, rh]): [number, number, FitResult] => [rw, rh, computeFit(rw, rh, bed)])
+    .filter(([, , fit]) => fit.tier === "good" || fit.tier === "spacious")
+    .sort(([aw, ah], [bw, bh]) => aw * ah - bw * bh)
+    .slice(0, limit)
+    .map(([rw, rh]): [number, number] => [rw, rh]);
+}
+
 // ---- combo slug helpers: "king-bed-10x10-room" ----
 export function comboSlug(bedSlug: string, w: number, h: number): string {
   return `${bedSlug}-bed-${w}x${h}-room`;

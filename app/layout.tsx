@@ -4,13 +4,15 @@ import Script from "next/script";
 import "./globals.css";
 import { SITE_URL, BRAND, TAGLINE } from "@/lib/site";
 
-const DEFAULT_TITLE = "Will It Fit? Bed in Room Size Visualizer — Does Your Bed Fit?";
+const DEFAULT_TITLE = "Will a Bed Fit in My Room? Free Room Size Visualizer (US Sizes)";
 const DEFAULT_DESC =
-  "Free visual tool: enter your bedroom size and pick a mattress (twin, full, queen, king, Cal king) to instantly see if it fits — with to-scale layout and walking-clearance warnings.";
+  "Instantly check if a Twin, Queen, King or Cal King bed fits your bedroom. Free to-scale layout + walking clearance. No sign-up.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: DEFAULT_TITLE, template: "%s | Will It Fit?" },
+  // Identity template: only the homepage carries the "Will It Fit?" brand name,
+  // every other page's title stands on its own for higher CTR on its target query.
+  title: { default: DEFAULT_TITLE, template: "%s" },
   description: DEFAULT_DESC,
   applicationName: BRAND,
   openGraph: { type: "website", siteName: BRAND, title: DEFAULT_TITLE, description: DEFAULT_DESC, url: SITE_URL },

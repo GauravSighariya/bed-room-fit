@@ -46,7 +46,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Will the bed fit in your room?</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Will a Bed Fit in My Room?</h1>
         <p className="mx-auto mt-3 max-w-xl text-slate-600">
           Enter your bedroom size, pick a US mattress size, and instantly see a to-scale layout with walking-clearance
           warnings. No sign-up.
@@ -54,6 +54,17 @@ export default function Home() {
       </section>
 
       <RoomVisualizer initialBedSlug="queen" initialW={10} initialH={10} />
+
+      <section>
+        <h2 className="mb-2 text-xl font-semibold text-slate-900">How it works</h2>
+        <p className="text-slate-600">
+          Pick a room width and length and a US mattress size, and the tool draws both to scale — bed against the
+          headboard wall, centered — using standard mattress dimensions plus a typical 3″ bed-frame allowance on every
+          side. It then measures the walking clearance on the sides and at the foot of the bed and checks it against the
+          interior-design guideline of at least 24″ of walkway, so you get an instant, honest verdict instead of just a
+          number.
+        </p>
+      </section>
 
       <section>
         <h2 className="mb-3 text-xl font-semibold text-slate-900">Popular questions</h2>
