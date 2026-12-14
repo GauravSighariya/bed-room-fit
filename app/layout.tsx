@@ -49,6 +49,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             })(window, document, "clarity", "script", "x7coc0lu00");
           `}
         </Script>
+        {/* Grow by Mediavine */}
+        <script
+          data-grow-initializer=""
+          dangerouslySetInnerHTML={{
+            __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo1NWNmZTIxNi1kOWVkLTQ1OTQtYjA4NC01OTYzZTMxOGJhOGQ=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         <header className="border-b border-slate-200 bg-white">
